@@ -62,7 +62,7 @@ var SmugglerSprite, FerrySprite, AnarchidSprite, FreighterSprite;
 //---------- SOUNDS -------------------
 
 var Soundtrack;
-var LaserSound, ExplosionSound;
+var SnapSound, EngineSound, LaserSound, ExplosionSound;
 
 //---------------------------------
 //---------- FX -------------------
@@ -88,7 +88,7 @@ var DockedView, DockedInfoView, DockedConsoleView;
 var JumpView, JumpInfoView, JumpConsoleView;
 var TradeView, TradeInfoView, TradeConsoleView;
 var VoyageView, VoyageInfoView, VoyageConsoleView, CockpitInfoView, CockpitConsoleView;
-var WordsInfoView, WordsConsoleView;
+var WordsInfoView, WordsConsoleView, PastGamesView, SerialGamesView;
 var HabStatView, ExpeditionView, PirateView, AnarchidView, RingStatView;
 
 //-------------------------------------------------
@@ -403,19 +403,17 @@ SolarComponents.prototype = {
 		AnarchidSprite.Set(this.Screen, ImageManager.Pics[IMAGeINDEX.SPRITES], ANARCHIdSPRITE);
 		FreighterSprite.Set(this.Screen, ImageManager.Pics[IMAGeINDEX.SPRITES], FREIGHTErSPRITE);
 	},
-	CreateSounds() {
+	CreateSounds() {  //UNLOGGED
 
-		//UNLOGGED
-
-		Soundtrack = new GenieSound();
+		SnapSound = new GenieSound();
+		EngineSound = new GenieSound();
 		LaserSound = new GenieSound();
 		ExplosionSound = new GenieSound();
 	},
-	SetSounds() {
+	SetSounds() {  //UNLOGGED
 
-		//UNLOGGED
-
-		Soundtrack.Set(SolarSounds[SOUNdINDEX.SOUNDTRACK]);
+		SnapSound.Set(SolarSounds[SOUNdINDEX.SNAP]);
+		EngineSound.Set(SolarSounds[SOUNdINDEX.ENGINE]);
 		LaserSound.Set(SolarSounds[SOUNdINDEX.LASER]);
 		ExplosionSound.Set(SolarSounds[SOUNdINDEX.EXPLOSION]);
 	},

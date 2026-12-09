@@ -47,8 +47,13 @@ var EVENT = {
 	TEStBUTTOnCLICKED:  3
 };
 
-//--------------------------------------
-//---------- CANVAS --------------------
+//------------------------------------
+//---------- GAME --------------------
+
+var FREEBOOTER = { DATE: '2026-12-01' };
+
+//-----------------------------------------
+//---------- FRAMEWORK --------------------
 
 var SCREEN = { WIDTH: 600, HEIGHT: 600, MOBILE: { W: 400, H: 400 } };
 var INFoBOX = { WIDTH: 240, HEIGHT: 240, MOBILE: { W: 240, H: 240 } };
@@ -56,8 +61,8 @@ var CONTROlPANEL = { WIDTH: 240, HEIGHT: 320, MOBILE: { W: 156, H: 240 } };
 var TICKER = { WIDTH: 600, HEIGHT: 30 };
 var TABLOID = { WIDTH: -1, HEIGHT: -1 };
 
-//--------------------------------------------
-//---------- GENERAL DATA --------------------
+//---------------------------------------
+//---------- GENERAL --------------------
 
 var PILOT = { COUNT: 8 };
 var DASHBOARD = { PLANETS: 0, DOCKING: 1, MISSIONS: 2, PIRATES: 3, ASTEROIDS: 4, FREELANCERS: 5, FRIENDS: 6, STATIONS: 7, TRADE: 8, STARLANES: 9,
@@ -110,16 +115,16 @@ var ELITeFXlISTs = { LASERS: 0, MISSILES: 1, EXPLOSIONS: 2 };
 //---------- SOUNDS -------------------
 
 var SolarSounds = [
-	"sounds/soundtrack.wav",
+	"sounds/snap.wav",
 	"sounds/laser.mp3",
 	"sounds/explosion.wav",
 	"sounds/engine.mp3"
 ];
 var SOUNdINDEX = {
-	SOUNDTRACK: 0,
-	LASER:		1,
-	EXPLOSION:  2,
-	ENGINE:		3
+	SNAP:		  0,
+	LASER:	  1,
+	EXPLOSION: 2,
+	ENGINE:	  3
 };
 
 //--------------------------------------
