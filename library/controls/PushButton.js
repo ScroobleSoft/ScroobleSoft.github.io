@@ -4,7 +4,7 @@
 var GeniePushButton = function() {
 	var EdgePics;
 	var Pressed;
-	var SinglePushFlag;		//once pressed, stays pressed permanently
+	var SinglePushFlag, AlreadyPressed;		//once pressed, stays pressed permanently
 };
 GeniePushButton.prototype = new GenieControl();
 GeniePushButton.prototype.Set = function(canvas, specs, iBtn) {
@@ -47,6 +47,10 @@ GeniePushButton.prototype.MouseDown = function() {
 		setTimeout(this.Reset.bind(this), 60);
 };
 GeniePushButton.prototype.CheckPressed = function() {
+
+	if (this.SinglePushFlag)
+		if (this.AlreadyPressed)
+			return (false);
 
 	if (this.Pressed) {
 		this.Pressed = false;
