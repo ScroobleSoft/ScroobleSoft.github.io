@@ -4,6 +4,7 @@
 var SolarVoyageView = function() {
 	var DestinationPlanet;
 	var Speed, State;
+	var SoundPolarity;
 
 	var i;
 };
@@ -24,11 +25,15 @@ SolarVoyageView.prototype.Open = function() {  //UNLOGGED
 
 	Starfield.Generate();
 	Starfield.SetSpeed(0.01);
+	EngineSound.SetVolume(0.05);
+	EngineSound.PlayOnRepeat(30);
 	this.Update();
 };
 SolarVoyageView.prototype.Update = function() {  //UNLOGGED
 
 	this.AnimationFrameHandle = requestAnimationFrame(this.Update.bind(this));
+
+	EngineSound.Update();
 
 	if (this.State==this.Specs.STATE.LAUNCHING) {
 		Starfield.Accelerate(0.01);
@@ -36,25 +41,29 @@ SolarVoyageView.prototype.Update = function() {  //UNLOGGED
 			this.State = this.Specs.STATE.TRAVELLING;
 		else if (Math.ceil(Starfield.Speed/0.25)!=this.InfoView.SpeedStep) {
 			this.InfoView.SpeedStep = Math.ceil(Starfield.Speed/0.25);
-			this.InfoView.DisplaySpeed();
+			if (this.InfoView.Specs==VIEW.COCKPIT.INFO)
+				this.InfoView.DisplaySpeed();
 		}
 	}
-	Journey.Update();
+	if (Journey.CheckOver()) {
+		//TODO: switch to docking sequence after informing player that have reached destination
+	} else
+		Journey.Update();
 	Starfield.Draw();
 	Cockpit.Draw();
 	Starfield.Update();
-	if (this.State==this.Specs.STATE.TRAVELLING) {
+//	if (this.State==this.Specs.STATE.TRAVELLING) {
 		this.InfoView.Update();
 		this.ConsoleView.Update();
-	}
+//	}
 
 	if (Mouse.CheckLeftClicked(CANVAS.PRIME)) {
 	} else if (Mouse.CheckLeftClicked(CANVAS.ZOOM))
 		this.InfoView.UpdateClick();
 	else if (Mouse.CheckLeftClicked(CANVAS.CONSOLE))
 		this.ConsoleView.UpdateClick();
-	else
-		Mouse.ClearAll();
+//	else
+//		Mouse.ClearAll();
 };
 SolarVoyageView.prototype.LaunchWordGames = function() {
 
