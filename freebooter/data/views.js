@@ -1,5 +1,13 @@
 
-var VIEW = { INTRO: { INFO: { },
+var VIEW = { INTRO: {
+							 IMAGE: { WORDS: { L: 1, T: 292, W: 112, H: 22, X: 144, Y: 69 } },
+							 BUTTON: { DAILY: { L: 120, T: 112, W: 75, H: 44, LW: 3, SX: 45, SY: 29, STYLE: BUTTON.STYLE.RAISED },
+										  RANDOM: { L: 205, T: 112, W: 75, H: 44, LW: 3, SX: 45, SY: 69, STYLE: BUTTON.STYLE.RAISED },
+										  PAST: { L: 120, T: 176, W: 75, H: 44, LW: 3, SX: 45, SY: 109, STYLE: BUTTON.STYLE.RAISED },
+										  SERIAL: { L: 205, T: 176, W: 75, H: 44, LW: 3, SX: 45, SY: 149, STYLE: BUTTON.STYLE.RAISED },
+										  FREEBOOTER: { L: 148, T: 260, W: 103, H: 44, LW: 3, SX: 45, SY: 189, STYLE: BUTTON.STYLE.RAISED }
+										},
+							 INFO: { },
 							 CONSOLE: { COLOUR: SOLArCOLOUR.COCKPIT.LIVID,
 											BUTTON: { DAILY: { L: 2, T: 194, W: 75, H: 44, LW: 3, SX: 45, SY: 29, STYLE: BUTTON.STYLE.RAISED },
 														 RANDOM: { L: 79, T: 194, W: 75, H: 44, LW: 3, SX: 45, SY: 69, STYLE: BUTTON.STYLE.RAISED }
@@ -93,24 +101,30 @@ var VIEW = { INTRO: { INFO: { },
 							  INFO: { },
 							  CONSOLE: { }
 							},
-				 WORDS: { STATE: { INTRO: 0, GAME: 1, SOLVED: 2 },
+				 WORDS: { STATE: { INTRO: 0, GAME: 1, SOLVED: 2, TAPPED: 3 },
 							 INFO: { COLOUR: SOLArCOLOUR.COCKPIT.LIVID,
-										TYPE: { LEDGER: 0, VOWELS: 1, CORNERS: 2, RAKE: 3 },
+										TYPE: { LEDGER: 0, VOWELS: 1, CORNERS: 2, SHUFFLE: 3, RAKE: 4 }, FORMAT: { RANDOM: 0, DAILY: 1, PAST: 2, SERIAL: 3 },
 										CELL: { W: 41, H: 41, LW: 2, O: { X: 10, Y: 6 }, STATE: { CLEAR: 0, INCORRECT: 1, CLOSE: 2, CORRECT: 3 } },
 										GRID: { CELLS: 25, C: 5, R: 5, T: 21, L: 8, W: 197, H: 197, CW: 37, CH: 37 },
-										LIGHT: { GREEN: "rgb(175,207,111)", AMBER: "rgb(255,207,015)", RED: "rgb(239,063,079)" },
+										LIGHT: { GREEN: "rgb(175,207,111)", AMBER: "rgb(255,207,015)", RED: "rgb(239,063,079)", CYAN: "rgb(159,255,239)" },
 										COLOURS: [ "rgb(185,229,255)", "rgb(159,223,255)", "rgb(111,207,255)", "rgb(047,191,255)", "rgb(000,175,255)" ],
 										IMAGE: { LETTERS: { L: 61, T: 2, W: 308, H: 60, O: 4, C: 13, R: 2, PATCH: { W: 20, H: 28 } },
 													CELL: { L: 297, T: 106, W: 41, H: 41 },
 													SUbCELL: { L: 297, T: 149, W: 37, H: 37 },
 													SELECTION: { L: 297, T: 188, W: 37, H: 37 },
 													SOLUTIONS: { L: 72, T: 223, W: 76, H: 16, X: 70, Y: 3 },
-													SOLARONS: { L: 1, T: 294, W: 207, H: 16, X: 2, Y: 221 }
+													SOLARONS: { L: 1, T: 294, W: 207, H: 16, X: 2, Y: 221 },
+													DIGITS: { L: 211, T: 295, W: 118, H: 14, O: 2, C: 10, R: 1, PATCH: { W: 10, H: 14 } },
+													DIAMONdFRAME: { L: 336, T: 148, W: 26, H: 25, X: 15, Y: 209, GAP: 54 },
+													DIAMOND: { L: 364, T: 148, W: 26, H: 25, X: 15, Y: 209, GAP: 54 },
+													SMALlDIAMONdFRAME: { L: 392, T: 148, W: 17, H: 17, X: 20, Y: 2, GAP: { X: 38, Y: 216 } },
+													SMALlDIAMOND: { L: 411, T: 148, W: 17, H: 17, X: 20, Y: 2, C: 5, R: 2, GAP: { X: 38, Y: 216 } },
 												 },
 										BUTTON: { LEDGER: { L: 23, T: 23, W: 86, H: 86, LW: 3, SX: 647, SY: 1, STYLE: BUTTON.STYLE.RAISED },
 													 VOWELS: { L: 131, T: 23, W: 86, H: 86, LW: 3, SX: 647, SY: 83, STYLE: BUTTON.STYLE.RAISED },
 													 CORNERS: { L: 23, T: 131, W: 86, H: 86, LW: 3, SX: 647, SY: 165, STYLE: BUTTON.STYLE.RAISED },
-													 RAKE: { L: 131, T: 131, W: 86, H: 86, LW: 3, SX: 647, SY: 247, STYLE: BUTTON.STYLE.RAISED }
+													 SHUFFLE: { L: 131, T: 131, W: 86, H: 86, LW: 3, SX: 647, SY: 247, STYLE: BUTTON.STYLE.RAISED },
+													 RAKE: { L: 23, T: 23, W: 86, H: 86, LW: 3, SX: 729, SY: 1, STYLE: BUTTON.STYLE.RAISED }
 												 }
 									  },
 							 CONSOLE: { COLOUR: SOLArCOLOUR.COCKPIT.LIVID,
@@ -118,10 +132,16 @@ var VIEW = { INTRO: { INFO: { },
 											IMAGE: { BUTTON: { L: 294, T: 64, W: 64, H: 31, O: 2, C: 2, R: 1, PATCH: { W: 31, H: 31 } },
 														LETTERS: { L: 61, T: 64, W: 231, H: 45, O: 3, C: 13, R: 2, PATCH: { W: 15, H: 21 } }
 													 },
-											BUTTON: { HELP: { L: 0, T: 208, W: 52, H: 28, LW: 3, SX: 97, SY: 1, STYLE: BUTTON.STYLE.RAISED },
-														 NEW: { L: 52, T: 208, W: 52, H: 28, LW: 3, SX: 49, SY: 1, STYLE: BUTTON.STYLE.RAISED },
-														 EXIT: { L: 104, T: 208, W: 52, H: 28, LW: 3, SX: 1, SY: 1, STYLE: BUTTON.STYLE.RAISED }
+											BUTTON: { GAMES: { L: 62, T: 178, W: 94, H: 27, LW: 3, SX: 1, SY: 269, STYLE: BUTTON.STYLE.RAISED,
+																																					BACKGROUND: SOLArCOLOUR.COCKPIT.LIVID },
+														 HELP: { L: 0, T: 212, W: 52, H: 28, LW: 3, SX: 97, SY: 1, STYLE: BUTTON.STYLE.RAISED },
+														 NEW: { L: 52, T: 212, W: 52, H: 28, LW: 3, SX: 49, SY: 1, STYLE: BUTTON.STYLE.RAISED },
+														 EXIT: { L: 104, T: 212, W: 52, H: 28, LW: 3, SX: 1, SY: 1, STYLE: BUTTON.STYLE.RAISED }
 													  }
-										  }
+										  },
+							 PAST: { COLOUR: SOLArCOLOUR.COCKPIT.LIVID
+									 },
+							 SERIAL: { COLOUR: SOLArCOLOUR.COCKPIT.LIVID
+										}
 							}
 };
