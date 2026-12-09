@@ -13,6 +13,7 @@ SolarWordsInfoView.prototype.DrawBackground = function() {
 			break;
 		case this.Specs.TYPE.VOWELS:
 		case this.Specs.TYPE.CORNERS:
+		case this.Specs.TYPE.SHUFFLE:
 
 			//Colour all tiles
 			this.Context.fillStyle = SOLArCOLOUR.COCKPIT.SKY;

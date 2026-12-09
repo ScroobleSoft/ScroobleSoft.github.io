@@ -1,23 +1,25 @@
 
 SolarWordsInfoView.prototype.UpdateClick = function() {
-	var iCll;
 	var cell;
 
 	if (this.State==VIEW.WORDS.STATE.INTRO)
 		return;
 
-	iCll = this.GetCellClicked();
-	if (!iCll)
+	cell = this.GetCellClicked();
+	if (!cell)
 		return;
 
 	//Check if 'bumpers' were clicked
-	if ( this.GameType==this.Specs.TYPE.VOWELS || this.GameType==this.Specs.TYPE.CORNERS )
-		if ( iCll.Index==6 || iCll.Index==8 || iCll.Index==16 || iCll.Index==18 )
+	if ( this.GameType==this.Specs.TYPE.VOWELS || this.GameType==this.Specs.TYPE.CORNERS || this.GameType==this.Specs.TYPE.SHUFFLE )
+		if ( cell.Index==6 || cell.Index==8 || cell.Index==16 || cell.Index==18 )
 			return;
 
-	this.ClearSelection(this.SelectedCell);
-	cell = this.GetCellClicked();
-	this.SelectCell(cell);
+	if (this.GameType==this.Specs.TYPE.SHUFFLE)
+		this.UpdateShuffleClick(cell);
+	else {
+		this.ClearSelection(this.SelectedCell);
+		this.SelectCell(cell);
+	}
 };
 SolarWordsInfoView.prototype.UpdateKeyClick = function(key) {
 
@@ -34,10 +36,17 @@ SolarWordsInfoView.prototype.UpdateKeyClick = function(key) {
 			break;
 	}
 };
-SolarWordsInfoView.prototype.UpdateJourney = function() {
+SolarWordsInfoView.prototype.UpdateJourney = function() {  //implementation maybe TEMP (travel distance calculation method could change)
+
+	if (this.JourneySegment==8)
+		return;
 
 	this.GraphicsTool.SetContext(this.Context);
 	if (Journey.GetDistanceTravelled()<187)		//TODO: with journey complete, this method should not be called
-		this.GraphicsTool.DrawRectangle(217, 219, 11, -186*Journey.GetDistanceTravelled(), "red", 0);
+		this.GraphicsTool.DrawRectangle(217, 219, 11, -186*Journey.GetDistanceTravelled(), this.JourneyColours[this.JourneySegment], 0);
+	else {
+		Journey.Travelled = 0;
+		++this.JourneySegment;
+	}
 	this.GraphicsTool.ResetContext();
 };

@@ -9,3 +9,17 @@ SolarWordsInfoView.prototype.DisplayCorners = function() {
 			this.Cells[i].Draw();
 		}
 };
+SolarWordsInfoView.prototype.DisplayCornerDiamonds = function() {
+	var i;
+
+	for (i=0;i<10;++i)
+		this.SmallDiamondFrameImage.Draw(9+(20*i), 2);
+};
+SolarWordsInfoView.prototype.UpdateCornerErrors = function() {
+
+	if (this.Errors<10)
+		this.SmallDiamondImage.Draw(9+(20*this.Errors), 2);
+
+	if (this.Errors<20)
+		++this.Errors;
+};

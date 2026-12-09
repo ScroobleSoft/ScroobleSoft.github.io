@@ -100,6 +100,12 @@ SolarWordsInfoView.prototype.DisplayVowels = function() {
 		}
 	}
 };
+SolarWordsInfoView.prototype.DisplayVowelDiamonds = function() {
+	var i;
+
+	for (i=0;i<5;++i)
+		this.SmallDiamondFrameImage.Draw(20+(39*i), 2);
+};
 SolarWordsInfoView.prototype.UpdateGridKeyClick = function(key) {
 	var i;
 	var clr;
@@ -108,8 +114,13 @@ SolarWordsInfoView.prototype.UpdateGridKeyClick = function(key) {
 	this.SelectedCell.Letter = key.Letter;
 	if (this.SelectedCell.Letter==this.SelectedCell.Solution)
 		clr = this.Specs.LIGHT.GREEN;
-	else
+	else {
 		clr = this.Specs.LIGHT.RED;
+		if (this.GameType==this.Specs.TYPE.CORNERS)
+			this.UpdateCornerErrors();
+		else
+			this.UpdateVowelErrors();
+	}
 
 	//Draw
 	this.SelectedCell.SetColour(clr);
@@ -134,6 +145,14 @@ SolarWordsInfoView.prototype.UpdateGridKeyClick = function(key) {
 		this.Congratulate();
 		return;
 	}
+};
+SolarWordsInfoView.prototype.UpdateVowelErrors = function() {
+
+	if (this.Errors<5)
+		this.SmallDiamondImage.Draw(20+(39*this.Errors), 2);
+
+	if (this.Errors<15)
+		++this.Errors;
 };
 SolarWordsInfoView.prototype.CheckGridSolved = function() {
 	var i;

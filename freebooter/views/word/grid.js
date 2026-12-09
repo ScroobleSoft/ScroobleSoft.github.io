@@ -42,6 +42,8 @@ SolarWordsInfoView.prototype.GetCellColour = function(cell) {
 				return (SOLArCOLOUR.COCKPIT.SEA);
 			else
 				return (SOLArCOLOUR.COCKPIT.SKY);
+		case this.Specs.TYPE.SHUFFLE:
+			return (this.GetShuffleColour(cell));
 	}
 };
 SolarWordsInfoView.prototype.GetCellClicked = function() {

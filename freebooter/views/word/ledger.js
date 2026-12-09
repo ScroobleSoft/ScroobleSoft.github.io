@@ -36,7 +36,7 @@ SolarWordsInfoView.prototype.UpdateLedgerKeyClick = function(key) {
 	this.SelectedCell.Draw();
 
 	//Check if solved
-	if (((this.SelectedCell.Index+1) % this.Specs.GRID.C)==0)
+//	if (((this.SelectedCell.Index+1) % this.Specs.GRID.C)==0)
 		if (this.CheckLedgerSolved(Math.floor(this.SelectedCell.Index/this.Specs.GRID.C))) {
 			this.Congratulate();
 			return;
@@ -47,6 +47,11 @@ SolarWordsInfoView.prototype.UpdateLedgerKeyClick = function(key) {
 		this.SelectCell(this.Cells[0]);
 	else
 		this.SelectCell(this.Cells[this.SelectedCell.Index+1]);
+
+	//Update number of tries
+	if ( (this.SelectedCell.Index % this.Specs.GRID.C)==0 )
+		if (this.Errors<15)
+			++this.Errors;
 
 	//Clear row if already used
 	if ((this.SelectedCell.Index % this.Specs.GRID.C)==0)
