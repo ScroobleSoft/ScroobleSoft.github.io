@@ -93,6 +93,8 @@ SolarComponents.prototype.CreateWordViews = function() {
 	
 	WordsInfoView = new SolarWordsInfoView();
 	WordsConsoleView = new SolarWordsConsoleView();
+	PastGamesView = new SolarPastGamesView();
+	SerialGamesView = new SolarSerialGamesView();
 };
 SolarComponents.prototype.SetWordViews = function() {
 
@@ -100,4 +102,6 @@ SolarComponents.prototype.SetWordViews = function() {
 	WordsInfoView.Set(this.Interface.ZoomScape, VIEW.WORDS.INFO, VoyageView);
 	WordsConsoleView.SetLinks(this.GraphicsTool, this.TextWriter);
 	WordsConsoleView.Set(this.Interface.Console, VIEW.WORDS.CONSOLE, VoyageView);
+	PastGamesView.Set(this.Interface.PrimeScape, VIEW.WORDS.PAST);
+	SerialGamesView.Set(this.Interface.PrimeScape, VIEW.WORDS.SERIAL);
 };
