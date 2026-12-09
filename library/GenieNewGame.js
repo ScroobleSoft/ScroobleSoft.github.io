@@ -95,15 +95,22 @@ GenieNewGame.prototype = {
 		CONTROlPANEL.HEIGHT = CONTROlPANEL.PHONE.H;
 	},
 	SetMobile() {
+		var cnvs;
 
 		this.Settings = GAME.PLATFORM.PHONE;
 
 		SCREEN.WIDTH = SCREEN.MOBILE.W;
 		SCREEN.HEIGHT = SCREEN.MOBILE.H;
-		INFoBOX.WIDTH = INFoBOX.MOBILE.W;
-		INFoBOX.HEIGHT = INFoBOX.MOBILE.H;
-		CONTROlPANEL.WIDTH = CONTROlPANEL.MOBILE.W;
-		CONTROlPANEL.HEIGHT = CONTROlPANEL.MOBILE.H;
+		cnvs = typeof INFoBOX;
+		if (cnvs!="undefined") {
+			INFoBOX.WIDTH = INFoBOX.MOBILE.W;
+			INFoBOX.HEIGHT = INFoBOX.MOBILE.H;
+		}
+		cnvs = typeof CONTROlPANEL;
+		if (cnvs!="undefined") {
+			CONTROlPANEL.WIDTH = CONTROlPANEL.MOBILE.W;
+			CONTROlPANEL.HEIGHT = CONTROlPANEL.MOBILE.H;
+		}
 	},
 	CheckMobile() {
 
@@ -124,5 +131,17 @@ GenieNewGame.prototype = {
 	CheckDesktop() {  //UNLOGGED - desktop only, not tablet
 
 		//-
+	},
+	CheckTap(iCnvs) {
+
+		if (Mouse.CheckDowned(iCnvs)) {
+			this.Tap.Set(TouchScreen.X, TouchScreen.Y);
+			return (true);
+		}
+
+		if (TouchScreen.CheckTouched(iCnvs)) {
+			this.Tap.Set(Mouse.Click.X, Mouse.Click.Y);
+			return (true);
+		}
 	}
 };

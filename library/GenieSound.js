@@ -4,6 +4,7 @@
 var GenieSound = function () {
 	var Audio;
 	var Playable;			//flag
+	var Ticks, TickLimit;
 };
 GenieSound.prototype = {
 	Set(sSrc) {  //s- src
@@ -23,6 +24,14 @@ GenieSound.prototype = {
 
 		return (this.Playable);
 	},
+	SetVolume(vol) {
+
+		this.Audio.volume = vol;
+	},
+	ResetVolume() {
+
+		this.Audio.volume = 1.0;
+	},
 	Play() {
 
 		if (this.Playable)
@@ -35,6 +44,12 @@ GenieSound.prototype = {
 		if (!this.CheckStopped())
 			this.Stop();
 		this.Audio.play();
+	},
+	PlayOnRepeat(tcks) {
+
+		this.TickLimit = tcks;
+		this.Play();
+		this.Ticks = 0;
 	},
 	PlayNonStop() {
 
@@ -56,5 +71,13 @@ GenieSound.prototype = {
 			return (true);
 		else
 			return (false);
+	},
+	Update() {
+
+		++this.Ticks;
+		if (this.Ticks==this.TickLimit) {
+			this.Ticks = 0;
+			this.Audio.currentTime = 0;
+		}
 	}
 };

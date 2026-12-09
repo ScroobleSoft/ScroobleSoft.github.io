@@ -4,11 +4,11 @@
 var GenieGame = function () {
 	var Interface;
 	var Screen, InfoBox, ControlPanel, Ticker, Tabloid;
-	var GraphicsTool, TextWriter;
-	var Randomizer;
+	var GraphicsTool, TextWriter, Randomizer;
 	var View;
 	var Components;
 	var Settings, Level, Type;			//NOTE: .Type is mostly for random/scheduled etc.
+	var Tap;
 	var AnimationFrameHandle;
 };
 GenieGame.prototype = {
@@ -21,9 +21,16 @@ GenieGame.prototype = {
 			this.Ticker = this.Interface.Dashboard.Context;
 			this.Tabloid = this.Interface.HelpDeck.Context;
 		}
+
 		this.GraphicsTool = gTool;
 		this.TextWriter = tWriter;
 		this.Randomizer = rGenerator;
+
+		this.SetData();
+		this.Tap = new Coordinate2D();
+	},
+	SetData() {
+
 		this.Settings = 0;
 		this.Level = 0;
 	},
@@ -157,15 +164,22 @@ GenieGame.prototype = {
 		CONTROlPANEL.HEIGHT = CONTROlPANEL.PHONE.H;
 	},
 	SetMobile() {
+		var cnvs;
 
 		this.Settings = GAME.PLATFORM.PHONE;
 
 		SCREEN.WIDTH = SCREEN.MOBILE.W;
 		SCREEN.HEIGHT = SCREEN.MOBILE.H;
-		INFoBOX.WIDTH = INFoBOX.MOBILE.W;
-		INFoBOX.HEIGHT = INFoBOX.MOBILE.H;
-		CONTROlPANEL.WIDTH = CONTROlPANEL.MOBILE.W;
-		CONTROlPANEL.HEIGHT = CONTROlPANEL.MOBILE.H;
+		cnvs = typeof INFoBOX;
+		if (cnvs!="undefined") {
+			INFoBOX.WIDTH = INFoBOX.MOBILE.W;
+			INFoBOX.HEIGHT = INFoBOX.MOBILE.H;
+		}
+		cnvs = typeof CONTROlPANEL;
+		if (cnvs!="undefined") {
+			CONTROlPANEL.WIDTH = CONTROlPANEL.MOBILE.W;
+			CONTROlPANEL.HEIGHT = CONTROlPANEL.MOBILE.H;
+		}
 	},
 	CheckMobile() {
 
@@ -189,10 +203,14 @@ GenieGame.prototype = {
 	},
 	CheckTap(iCnvs) {
 
-		if (Mouse.CheckDowned(iCnvs))
+		if (Mouse.CheckDowned(iCnvs)) {
+			this.Tap.Set(TouchScreen.X, TouchScreen.Y);
 			return (true);
+		}
 
-		if (TouchScreen.CheckTouched(iCnvs))
+		if (TouchScreen.CheckTouched(iCnvs)) {
+			this.Tap.Set(Mouse.Click.X, Mouse.Click.Y);
 			return (true);
+		}
 	}
 };
