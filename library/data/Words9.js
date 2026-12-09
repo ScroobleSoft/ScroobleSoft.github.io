@@ -325,7 +325,8 @@ var Words9m = [ "macadamia", "macaroons", "machinery", "machinist", "macintosh",
 					 "millstone", "mincemeat", "minefield", "miniature", "miniskirt", "miniscule", "mirthless", "misbehave", "miscreant", "miserable",
 					 "misfiring", "misgiving", "misguided", "mishandle", "misinform", "misjudged", "misplaced", "misquoted", "misstated", "mistletoe",
 					 "mitigated", "mobilized", "modelling", "moderator", "modernity", "modulated", "molecular", "momentary", "monastery", "monetized",
-					 "monitored", "monologue", "monsignor", "monstrous", "moonlight", "moonscape", "moonshine", "mortality", "mortgaged", "mortician",
+					 "monitored", "monograms", "monologue", "monsignor", "monstrous", "moonlight", "moonscape", "moonshine", "mortality", "mortgaged",
+					 "mortician",
 					 "mortified", "mothballs", "motivated", "motorbike", "motorboat", "motorcade", "motorhome", "mousetrap", "moustache", "mouthwash",
 					 "multiplex", "multitask", "multitude", "mummified", "municipal", "munitions", "mysticism", "mystified", "mythology"
 ];
@@ -533,7 +534,7 @@ var Words9u = [ "ultimatum", "ultrachic", "ultrarich", "ululating", "umbilical",
 ];
 
 var Words9v = [ "vacancies", "vacations", "vaccinate", "vacillate", "vacuously", "vacuuming", "vagabonds", "vagueness", "valentine", "valiantly",
-					 "validated", "validates", "valuables", "valuation", "valueless", "vampirish", "vampirism", "vandalism", "vandalize", "vanguards",
+					 "validated", "validates", "valuables", "valuation", "valueless", "vampirism", "vandalism", "vandalize", "vanguards",
 					 "vanishing", "vapidness", "vanishing", "vaporised", "vaporizer", "variables", "variances", "variation", "variegate", "varietals",
 					 "varieties", "variously", "varnished", "varnishes", "varyingly", "vasomotor", "vassalage", "vectoring", "vegetable",
 					 "vegetated", "vegetates", "vehemence", "vehicular", "velodrome", "velveteen", "vendettas", "venerable", "venerably", "venerated",

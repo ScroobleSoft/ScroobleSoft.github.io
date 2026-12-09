@@ -46,8 +46,8 @@ var LIStBOX = { COLOUR: { SELECTION: GREY.MEDIUM, PAGE: "rgb(000,175,239)" } };
 var GENIeRADIoCONTROL = { SX: 79, SY: 16, W: 11, H: 11, O: 1 };		//TODO: this and below
 var GENIeCHECkBOX = { L: 79, T: 16, W: 11, H: 11, O: 1 };		//	maybe REDUNDANT
 var PAGINATION = { PATCH: { W: 18, H: 18, },
-						 COLOUR: { STRIP: "rgb(175,191,191)", SELECTION: "rgb(127,127,127)", PAGE: "rgb(000,175,239)", BACKGROUND: "rgb(000,000,255)" } };
-var TOUChBAR = { COLOUR: { KEY: "rgb(175,191,191)", SELECTION: "rgb(063,191,223)" } };			 
+						 COLOUR: { STRIP: "rgb(175,191,191)", SELECTION: GREY.MEDIUM, PAGE: "rgb(000,175,239)", BACKGROUND: "rgb(000,000,255)" } };
+var TOUChBAR = { COLOUR: { KEY: "rgb(175,191,191)", SELECTION: "rgb(063,191,223)", DISABLED: GREY.MEDIUM } };			 
 var TABS = { COLOUR: { TAB: "lightgray", PAGE: "white" } };
 var SPInCONTROlBUTTOnIMAGEs = { L: 102, T: 72, W: 54, H: 10, O: 2, C: 4, R: 1, PATCH: { W: 12, H: 10 } };
 var BArCHART = { COLOUR: { BACKGROUND: GREY.LIGHT } };
@@ -57,6 +57,19 @@ var SLIDER = { BOOKENDT: 1, BOOKENDL: 1, BOOKENDW: 7, BOOKENDH: 25, RANGET: 1, R
 //var TABS = { W: 60, H: 20, COLOUR: "lightgray", PAGeCOLOUR: "white", OUTLINeCOLOUR: "gray", ROwHEIGHT: 20 };
 var SCROLlUpARROwIMAGE = { L: 1, T: 1, W: 11, H: 11 };
 var SCROLlDOWnARROwIMAGE = { L: 13, T: 1, W: 11, H: 11 };
+
+//-- VIDEO PLAYER --
+
+var VIDEoPLAYER = { BUTTON: { PLAY:  { L: 235, T: 5, W: 50, H: 30, LW: 3, LABEL: "Play", COLOUR: GREY.ASH, STYLE: BUTTON.STYLE.RAISED },
+										PAUSE: { L: 290, T: 5, W: 50, H: 30, LW: 3, LABEL: "Pause", COLOUR: GREY.ASH, STYLE: BUTTON.STYLE.RAISED },
+										STOP:  { L: 345, T: 5, W: 50, H: 30, LW: 3, LABEL: "Stop", COLOUR: GREY.ASH, STYLE: BUTTON.STYLE.RAISED },
+										REVERSE: { L: 0, T: 44, W: 25, H: 25, LW: 3, SX: 201, SY: 139, STYLE: BUTTON.STYLE.RAISED },
+										REWIND:  { L: 25, T: 44, W: 25, H: 25, LW: 3, SX: 222, SY: 139, STYLE: BUTTON.STYLE.RAISED },
+										FORWARD: { L: 280, T: 44, W: 25, H: 25, LW: 3, SX: 201, SY: 160, STYLE: BUTTON.STYLE.RAISED },
+										JUMP:	 { L: 305, T: 44, W: 25, H: 25, LW: 3, SX: 222, SY: 160, STYLE: BUTTON.STYLE.RAISED }
+									 },
+						  METRE: { L: 52, T: 49, W: 225, H: 16, COLOUR: { PLAYER: GREY.LIGHT, BACKGROUND: "white", BAR: "red" } }
+};
 
 //-- WIDGETS --
 
