@@ -20,20 +20,22 @@ SolarVoyageView.prototype.SetDestination = function(dstntn) {  //UNLOGGED
 	this.DestinationPlanet = dstntn;
 	//-set console with distance calculated
 };
-SolarVoyageView.prototype.Open = function() {  //UNLOGGED
+SolarVoyageView.prototype.Open = function() {
 	GenieView.prototype.Open.call(this);
 
 	Starfield.Generate();
 	Starfield.SetSpeed(0.01);
-	EngineSound.SetVolume(0.05);
-	EngineSound.PlayOnRepeat(30);
-	this.Update();
+	if (Game.Version==FREEBOOTER.VERSION.ORIGINAL) {
+		EngineSound.SetVolume(0.05);
+		EngineSound.PlayOnRepeat(30);
+	}
 };
 SolarVoyageView.prototype.Update = function() {  //UNLOGGED
 
 	this.AnimationFrameHandle = requestAnimationFrame(this.Update.bind(this));
 
-	EngineSound.Update();
+	if (Game.Version==FREEBOOTER.VERSION.ORIGINAL)
+		EngineSound.Update();
 
 	if (this.State==this.Specs.STATE.LAUNCHING) {
 		Starfield.Accelerate(0.01);
@@ -76,6 +78,12 @@ SolarVoyageView.prototype.LaunchWordGames = function() {
 };
 SolarVoyageView.prototype.CloseWordGames = function() {
 
+	//This block may be TEMP (UNLOGGED)
+	if (Game.Version==FREEBOOTER.VERSION.WORDS) {
+		this.Close(this.OpenWordsView.bind(this), 100);
+		return;
+	}
+
 	this.Canvas.SuspendInput();
 	this.InfoView.State = VIEW.WORDS.STATE.INTRO;
 	this.InfoView.Close();
@@ -86,4 +94,9 @@ SolarVoyageView.prototype.CloseWordGames = function() {
 	this.ConsoleView.Open();
 	Mouse.ClearAll();
 	this.Canvas.ResumeInput();
+};
+SolarVoyageView.prototype.OpenWordsView = function() {  //maybe TEMP - UNLOGGED
+
+	IntroView.Open();
+	IntroView.Update();
 };

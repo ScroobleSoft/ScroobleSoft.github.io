@@ -58,11 +58,15 @@ SolarIntroView.prototype.UpdateButtons = function() {  //UNLOGGED - may only be 
 	}
 
 	if (this.PastButton.CheckClicked()) {
+		alert("Not yet implemented.");
+		return;
 		WordsInfoView.Format = VIEW.WORDS.INFO.FORMAT.PAST;
 		this.Close(this.OpenPastGamesView.bind(this), 100);
 	} 
 
 	if (this.SerialButton.CheckClicked()) {
+		alert("Not yet implemented.");
+		return;
 		WordsInfoView.Format = VIEW.WORDS.INFO.FORMAT.SERIAL;
 		this.Close(this.OpenSerialGamesView.bind(this), 100);
 	}
@@ -80,9 +84,11 @@ SolarIntroView.prototype.OpenDockedView = function() {
 };
 SolarIntroView.prototype.OpenWordsView = function() {
 
+	Game.Version = FREEBOOTER.VERSION.WORDS;
 	VoyageView.SetInfoView(WordsInfoView);
 	VoyageView.SetConsoleView(WordsConsoleView);
 	VoyageView.Open();
+	VoyageView.Update();
 };
 SolarIntroView.prototype.OpenPastGamesView = function() {
 

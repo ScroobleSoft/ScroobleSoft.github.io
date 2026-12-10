@@ -135,7 +135,7 @@ SolarTradeView.prototype.UpdateClick = function() {
 					this.VoyageSelected = this.i;
 					SolarSystem.SetDestinationPlanet(Planets[this.VoyagePlanets[this.i]])
 					this.Context.fillStyle = this.Specs.COLOUR;
-					this.Context.fillRect(0, 30, SCREEN.WIDTH, SCREEN.HEIGHT-30);
+					this.Context.fillRect(0, 30, 290, SCREEN.HEIGHT);
 					this.Draw();
 					break;
 				}
@@ -174,4 +174,5 @@ SolarTradeView.prototype.OpenVoyageView = function() {
 
 	VoyageView.SetDestination(Planets[this.VoyagePlanets[(2*this.VoyageSelected)+1]]);
 	VoyageView.Open();
+	VoyageView.Update();
 };
