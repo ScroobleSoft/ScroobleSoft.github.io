@@ -14,6 +14,8 @@ SolarWordsInfoView.prototype.UpdateClick = function() {
 		if ( cell.Index==6 || cell.Index==8 || cell.Index==16 || cell.Index==18 )
 			return;
 
+	ClickSound.Play();
+
 	if (this.GameType==this.Specs.TYPE.SHUFFLE)
 		this.UpdateShuffleClick(cell);
 	else {

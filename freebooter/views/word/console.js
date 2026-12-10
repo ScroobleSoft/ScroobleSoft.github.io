@@ -63,7 +63,7 @@ SolarWordsConsoleView.prototype.UpdateClick = function() {
 			if (this.Keys[i].CheckClicked()) {
 				this.PressKey(i);
 				this.MainView.InfoView.UpdateKeyClick(this.Keys[i]);
-				Snap.Play();
+				SnapSound.Play();
 				return;
 			}
 };

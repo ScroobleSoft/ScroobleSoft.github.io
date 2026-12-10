@@ -70,5 +70,7 @@ SolarWordsInfoView.prototype.CheckLedgerSolved = function(iRow) {
 		if (this.Cells[(this.Specs.GRID.C*iRow)+c].Letter!=this.Solution[c])
 			return (false);
 
+	ChachingSound.Play();
+
 	return (true);
 };

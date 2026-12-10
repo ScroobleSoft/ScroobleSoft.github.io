@@ -161,5 +161,7 @@ SolarWordsInfoView.prototype.CheckGridSolved = function() {
 		if (this.Cells[i].Letter!=this.Cells[i].Solution)
 			return (false);
 
+	ChachingSound.Play();
+
 	return (true);
 };
