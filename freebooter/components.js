@@ -61,8 +61,7 @@ var SmugglerSprite, FerrySprite, AnarchidSprite, FreighterSprite;
 //-------------------------------------
 //---------- SOUNDS -------------------
 
-var Soundtrack;
-var SnapSound, EngineSound, LaserSound, ExplosionSound;
+var SnapSound, EngineSound, LaserSound, ExplosionSound, ChachingSound, ClickSound;
 
 //---------------------------------
 //---------- FX -------------------
@@ -406,16 +405,20 @@ SolarComponents.prototype = {
 	CreateSounds() {  //UNLOGGED
 
 		SnapSound = new GenieSound();
+		ClickSound = new GenieSound();
 		EngineSound = new GenieSound();
 		LaserSound = new GenieSound();
 		ExplosionSound = new GenieSound();
+		ChachingSound = new GenieSound();
 	},
 	SetSounds() {  //UNLOGGED
 
 		SnapSound.Set(SolarSounds[SOUNdINDEX.SNAP]);
+		ClickSound.Set(SolarSounds[SOUNdINDEX.CLICK]);
 		EngineSound.Set(SolarSounds[SOUNdINDEX.ENGINE]);
 		LaserSound.Set(SolarSounds[SOUNdINDEX.LASER]);
 		ExplosionSound.Set(SolarSounds[SOUNdINDEX.EXPLOSION]);
+		ChachingSound.Set(SolarSounds[SOUNdINDEX.CHACHING]);
 	},
 	CreateFXLists() {
 

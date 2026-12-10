@@ -50,7 +50,7 @@ var EVENT = {
 //------------------------------------
 //---------- GAME --------------------
 
-var FREEBOOTER = { DATE: '2026-12-01' };
+var FREEBOOTER = { DATE: '2026-12-01', VERSION: { ORIGINAL: 0, WORDS: 1 } };
 
 //-----------------------------------------
 //---------- FRAMEWORK --------------------
@@ -115,16 +115,20 @@ var ELITeFXlISTs = { LASERS: 0, MISSILES: 1, EXPLOSIONS: 2 };
 //---------- SOUNDS -------------------
 
 var SolarSounds = [
-	"sounds/snap.wav",
+	"sounds/snap.mp3",
+	"sounds/click.mp3",
 	"sounds/laser.mp3",
 	"sounds/explosion.wav",
-	"sounds/engine.mp3"
+	"sounds/engine.mp3",
+	"sounds/chaching.mp3"
 ];
 var SOUNdINDEX = {
 	SNAP:		  0,
-	LASER:	  1,
-	EXPLOSION: 2,
-	ENGINE:	  3
+	CLICK:	  1,
+	LASER:	  2,
+	EXPLOSION: 3,
+	ENGINE:	  4,
+	CHACHING:  5
 };
 
 //--------------------------------------
