@@ -135,7 +135,7 @@ var SPINDLE = { COLOUR: "rgb(143,111,239)", TYPE: { DAILY: 0, ELEVEN: 1, NINE: 2
 var JIGGLE = { };
 var CROSSLE = { COLOUR: "yellow", TYPE: { DAILY: 0, NUMBERED: 1, SYMMETRICAL: 2, ASYMMETRIC: 3 }, MILLISECONDS: 1767225600000,
 					 IMAGE: { INTRO: { L: 604, T: 2, W: 280, H: 248, X: 40, Y: 81 } },
-					 ICON: { VOWELS: { L:  25, T: 520, W: 140, H: 25, LW: 3, IMAGE: { L: 549, T: 306, W: 134, H: 19 }, BACKGROUND: "yellow" },
+					 ICON: { VOWELS: { L:  10, T: 520, W: 140, H: 25, LW: 3, IMAGE: { L: 549, T: 306, W: 134, H: 19 }, BACKGROUND: "yellow" },
 								BORDER: { L: 195, T: 520, W: 140, H: 25, LW: 3, IMAGE: { L: 685, T: 170, W: 134, H: 19 }, BACKGROUND: "yellow" }
 							 },
 					 BUTTON: { INSTRUCTIONS: { L: 20, T: 560, W: 100, H: 25, LW: 3, LABEL: "Instructions", STYLE: BUTTON.STYLE.ROUNDED,
@@ -147,7 +147,7 @@ var CROSSLE = { COLOUR: "yellow", TYPE: { DAILY: 0, NUMBERED: 1, SYMMETRICAL: 2,
 								  QUIT: { L: 280, T: 560, W: 60, H: 25, LW: 3, LABEL: "Quit", STYLE: BUTTON.STYLE.ROUNDED,
 											 COLOUR: "black", BACKGROUND: "yellow", TEXT: { COLOUR: "white" } }
 								},
-					 ROUNdPUShBUTTON: { VOWELS: { L: 209, T: 515, W: 25, H: 25, R: 12, O: 5, COUNT: 5, BACKGROUND: "yellow", SINGLE: true,
+					 ROUNdPUShBUTTON: { VOWELS: { L: 204, T: 520, W: 25, H: 25, R: 12, O: 5, COUNT: 5, BACKGROUND: "yellow", SINGLE: true,
 															IMAGE: { L: 582, T: 367, W: 259, H: 25, O: 1, R: 1, C: 5, PATCH: { W: 25, H: 25 } } }
 											},
 					 BOARD: { L: 20, T: 45, W: 320, H: 320, COLOUR: "white", STATE: { NORMAL: 0, CLICKED: 1, WAITING: 2, DOUBLeCLICKED: 3 },
