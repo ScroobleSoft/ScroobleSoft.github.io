@@ -73,7 +73,7 @@ CrossleKey.prototype = {
 				if (this.Keyboard.Board.SelectedCell.Solution==this.Letter) {
 					this.Keyboard.Board.SelectedCell.SetLetter(this.Keyboard.Board.SelectedCellLetter);
 					this.Keyboard.Board.FillLetter(this.Letter);
-					this.Press();
+					setTimeout(this.Press.bind(this), 80);
 				} else {
 					this.Keyboard.Board.SelectedCell.SetLetter(this.Letter);
 					this.Keyboard.Crossle.IncrementLetterCount();
