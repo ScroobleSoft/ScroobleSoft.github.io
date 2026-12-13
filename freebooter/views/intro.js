@@ -71,8 +71,10 @@ SolarIntroView.prototype.UpdateButtons = function() {  //UNLOGGED - may only be 
 		this.Close(this.OpenSerialGamesView.bind(this), 100);
 	}
 
-	if (this.FreebooterButton.CheckClicked())
+	if (this.FreebooterButton.CheckClicked()) {
+		this.ConsoleView.SetGame();
 		this.Close(this.OpenDockedView.bind(this), 100);
+	}
 };
 SolarIntroView.prototype.CloseAll = function() {  //TODO: Mobile only, possibly
 
