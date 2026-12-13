@@ -23,14 +23,20 @@ SolarIntroConsoleView.prototype.Open = function() {
 	this.Update();
 };
 */
-SolarIntroConsoleView.prototype.Update = function() {  //UNLOGGED
+SolarIntroConsoleView.prototype.Update = function() {
 
 	if (this.DailyButton.CheckClicked()) {
-		this.SetGame();
+		Game.Version = FREEBOOTER.VERSION.ORIGINAL;
+		this.SetGame();								//TODO: will need a ::SetDailyGame eventually
 		this.MainView.CloseAll();
 	}
 	if (this.RandomButton.CheckClicked()) {
-		this.SetGame();
+		Game.Version = FREEBOOTER.VERSION.ORIGINAL;
+		this.SetGame();								//TODO: will need a ::SetRandomGame eventually
+		ScheduleUtils.SetDaysSeed();
+		var day = ScheduleUtils.GetCurrentDay(FREEBOOTER.DATE);
+		var ms = ScheduleUtils.GetBaseMS(FREEBOOTER.DATE);
+		ScheduleUtils.Reset();
 		this.MainView.CloseAll();
 	}
 };
@@ -69,6 +75,7 @@ SolarIntroConsoleView.prototype.SetGame = function() {
 		else
 			Pilots[i].Name.First = FemaleNames[aPlts[i]-MaleNames.length];
 		Pilots[i].Name.Last = "De " + LastNames[aPlnts[i]];
+		Pilots[i].SetShip(Ships[i]);
 	}
 
 	//Location (for player pilot only, to begin . . . TODO!)
