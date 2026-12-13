@@ -3,6 +3,7 @@
 //---------- ROGUE TRADER --------------------
 var RogueTrader = function () {
 	var CalcPad;
+	var Version;
 
 	//TEMP
 	var EnterStarStile;
@@ -31,6 +32,7 @@ RogueTrader.prototype.Start = function() {
 //			Starfield.Generate();
 //			this.PlayMobile();
 			IntroView.Open();
+			IntroView.Update();
 		} else {
 			this.Frames = 0;
 			this.PlanetRotation = 0;
