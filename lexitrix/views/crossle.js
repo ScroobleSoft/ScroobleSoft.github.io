@@ -14,6 +14,7 @@ var LexiCrossleView = function() {
 	var MineButton, GenerateButton;
 	var FPS;
 	var FirstOpenFlag, VowelsFlag, BorderFlag;
+	var VowelsMap;
 	var DeveloperFlag;
 
 	var i;
@@ -31,6 +32,10 @@ LexiCrossleView.prototype.Set = function(cnvs, specs, gTool, tWriter, rGenerator
 	this.Frames = 60;
 	this.FirstOpenFlag = true;
 	this.DeveloperFlag = false;
+};
+LexiCrossleView.prototype.SetData = function() {
+
+	this.VowelsMap = [ 10,2,8,7,6 ];
 };
 LexiCrossleView.prototype.SetComponents = function() {
 
@@ -90,7 +95,7 @@ LexiCrossleView.prototype.SetIcons = function() {
 	this.VowelsIcon.Set(this.Canvas, this.Specs.ICON.VOWELS, this.VowelsIconImage);
 	this.VowelsIcon.SetCornersPic(IconCornerImages);
 	this.Controls.push(this.VowelsIcon);
-/*
+/* NOTE: disabled for now, can be included in the future
 	this.BorderIconImage = new GenieImage();
 	this.BorderIconImage.Set(this.Context, ImageManager.Pics[IMAGeINDEX.CONTROLS], this.Specs.ICON.BORDER.IMAGE);
 	this.BorderIcon = new GenieIcon();
@@ -101,7 +106,7 @@ LexiCrossleView.prototype.SetIcons = function() {
 };
 LexiCrossleView.prototype.SetPushButtons = function() {
 	var i;
-	var x, y, l, t;
+	var x, y, l, t, w;
 	var specs, iSpecs, ptch;
 	var img;
 
@@ -118,10 +123,11 @@ LexiCrossleView.prototype.SetPushButtons = function() {
 		specs.SINGLE = this.Specs.ROUNdPUShBUTTON.VOWELS.SINGLE;
 
 		//.button image specs
-		l = this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.L + (i*(this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.W+this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.O));
+		l = this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.L + (2*i*(this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.PATCH.W+this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.O));
 		t = this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.T;
+		w = (2*this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.W) + this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.O;
 		ptch = { W: this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.PATCH.W, H: this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.PATCH.H };
-		iSpecs = { L: l, T: t, W: this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.W, H: this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.H, PATCH: ptch,
+		iSpecs = { L: l, T: t, W: w, H: this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.H, PATCH: ptch,
 					  O: this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.O, C: this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.C, R: this.Specs.ROUNdPUShBUTTON.VOWELS.IMAGE.R };
 		img = new GenieImage();
 		img.Set(this.Context, ImageManager.Pics[IMAGeINDEX.CONTROLS], iSpecs);
@@ -131,11 +137,14 @@ LexiCrossleView.prototype.SetPushButtons = function() {
 	}
 };
 LexiCrossleView.prototype.SetDaily = function() {
-	var ms;
+//	var ms;
 
 	this.GameType = this.Specs.TYPE.DAILY;
+	this.Selector.SolutionIndex = ScheduleUtils.GetCurrentDay(LEXI.DATE);
+/*
 	ms = this.DailyDate.getTime();
 	this.Selector.SolutionIndex = Math.floor((ms-this.Specs.MILLISECONDS)/(24*60*60*1000)) % Solutions.length;
+*/
 };
 LexiCrossleView.prototype.SetNumber = function(num) {
 
@@ -155,8 +164,8 @@ LexiCrossleView.prototype.SetDifficulty = function(lvl) {
 
 	this.Difficulty = lvl;
 };
-LexiCrossleView.prototype.CalibrateFrameRate = function() {
-	//UNLOGGED
+LexiCrossleView.prototype.CalibrateFrameRate = function() {  //UNLOGGED - may never be used
+
 	if (this.Canvas.FPS>90)
 		this.FPS = this.Canvas.FPS
 	else
@@ -195,9 +204,8 @@ LexiCrossleView.prototype.Draw = function() {
 	if (this.GameType!=this.Specs.TYPE.ASYMMETRIC)
 		this.TextWriter.Write(this.Selector.SolutionIndex+1, 325-(Math.floor(Math.log10(this.Selector.SolutionIndex+1))*10), 390, { FONT: "18px Arial" } );
 
-	//TEMP
 	if (this.DeveloperFlag)
-	this.TextWriter.Write("FPS: "+Math.round(this.Canvas.FPS), 200, 390);
+		this.TextWriter.Write("FPS: "+Math.round(this.Canvas.FPS), 200, 390);
 
 	//Display scorecard
 	this.GraphicsTool.DrawRectangle(20, 10, 90, 30, "black", 1);
@@ -207,6 +215,8 @@ LexiCrossleView.prototype.Draw = function() {
 	this.GraphicsTool.DrawRectangle(220, 10, 120, 30, "black", 1);
 	this.TextWriter.Write("Seconds: ", 225, 30);
 	this.DrawSeconds();
+
+	this.TextWriter.Write("Show:", 160, 537);
 };
 LexiCrossleView.prototype.SelectWords = function() {
 
@@ -261,7 +271,7 @@ LexiCrossleView.prototype.Update = function() {
 		this.Keyboard.UpdateKeys();
 		--this.Frames;
 		if (!this.Frames)
-			if (this.Timer<300) {					//TODO: have to replace this w/ 5*this.FPS
+			if (this.Timer<1000) {					//TODO: have to replace this w/ 5*this.FPS
 				++this.Timer;
 				this.Frames = 60;						//TODO: needs amending, too
 				if (!this.Board.SolvedFlag)
@@ -331,7 +341,13 @@ LexiCrossleView.prototype.UpdateIcons = function() {
 			this.TextWriter.Write(this.Keys, 65, 30);
 			this.VowelsFlag = true;
 		}
-/*
+
+	for (this.i=0;this.i<this.VowelPushButtons.length;++this.i)
+		if (this.VowelPushButtons[this.i].CheckPressed()) {
+			this.Board.FillLetter(Vowels[this.i]);
+			this.Keyboard.Keys[this.VowelsMap[this.i]].Press();
+		}
+/* NOTE: disabled for now, can be included in the future
 	//Border icon
 	if (!this.BorderFlag)
 		if (this.BorderIcon.CheckPressed()) {
