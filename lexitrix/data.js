@@ -24,7 +24,8 @@ var IMAGeINDEX = {
 //---------- CORE DATA -------------------
 
 var SCREEN = { WIDTH: 360, HEIGHT: 600 };
-var LEXI = { SHAMROCK: "rgb(000,143,063)", JADE: "rgb(095,207,063)", LIME: "rgb(191,255,047)", SCARLET: "rgb(255,000,000)",								//SADDLE
+var LEXI = { DATE: "2026-12-01",
+				 SHAMROCK: "rgb(000,143,063)", JADE: "rgb(095,207,063)", LIME: "rgb(191,255,047)", SCARLET: "rgb(255,000,000)",
 				 MAROON: "rgb(159,047,000)", RED: "rgb(207,000,000)", ORANGE: "rgb(239,095,015)", GOLD: "rgb(255,191,031)", YELLOW: "rgb(255,239,111)"
 };
 
