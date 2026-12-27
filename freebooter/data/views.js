@@ -115,10 +115,8 @@ var VIEW = { INTRO: {
 													SOLUTIONS: { L: 72, T: 223, W: 76, H: 16, X: 70, Y: 3 },
 													SOLARONS: { L: 1, T: 294, W: 207, H: 16, X: 2, Y: 221 },
 													DIGITS: { L: 211, T: 295, W: 118, H: 14, O: 2, C: 10, R: 1, PATCH: { W: 10, H: 14 } },
-													DIAMONdFRAME: { L: 336, T: 148, W: 26, H: 25, X: 15, Y: 209, GAP: 54 },
-													DIAMOND: { L: 364, T: 148, W: 26, H: 25, X: 15, Y: 209, GAP: 54 },
-													SMALlDIAMONdFRAME: { L: 392, T: 148, W: 17, H: 17, X: 20, Y: 2, GAP: { X: 38, Y: 216 } },
-													SMALlDIAMOND: { L: 411, T: 148, W: 17, H: 17, X: 20, Y: 2, C: 5, R: 2, GAP: { X: 38, Y: 216 } },
+													YELLOwCIRCLE: { L: 241, T: 68, W: 13, H: 13 },
+													REdCIRCLE: { L: 256, T: 68, W: 13, H: 13 }
 												 },
 										BUTTON: { LEDGER: { L: 23, T: 23, W: 86, H: 86, LW: 3, SX: 647, SY: 1, STYLE: BUTTON.STYLE.RAISED },
 													 VOWELS: { L: 131, T: 23, W: 86, H: 86, LW: 3, SX: 647, SY: 83, STYLE: BUTTON.STYLE.RAISED },
