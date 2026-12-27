@@ -104,7 +104,8 @@ SolarWordsInfoView.prototype.DisplayVowelDiamonds = function() {
 	var i;
 
 	for (i=0;i<5;++i)
-		this.SmallDiamondFrameImage.Draw(20+(39*i), 2);
+//		this.SmallDiamondFrameImage.Draw(20+(39*i), 2);
+		this.YellowCircleImage.Draw(22+(39*i), 4);
 };
 SolarWordsInfoView.prototype.UpdateGridKeyClick = function(key) {
 	var i;
@@ -149,7 +150,8 @@ SolarWordsInfoView.prototype.UpdateGridKeyClick = function(key) {
 SolarWordsInfoView.prototype.UpdateVowelErrors = function() {
 
 	if (this.Errors<5)
-		this.SmallDiamondImage.Draw(20+(39*this.Errors), 2);
+//		this.SmallDiamondImage.Draw(20+(39*this.Errors), 2);
+		this.RedCircleImage.Draw(22+(39*this.Errors), 4);
 
 	if (this.Errors<15)
 		++this.Errors;

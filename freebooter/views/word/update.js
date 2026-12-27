@@ -14,7 +14,7 @@ SolarWordsInfoView.prototype.UpdateClick = function() {
 		if ( cell.Index==6 || cell.Index==8 || cell.Index==16 || cell.Index==18 )
 			return;
 
-	ClickSound.Play();
+	BeepSound.Play();
 
 	if (this.GameType==this.Specs.TYPE.SHUFFLE)
 		this.UpdateShuffleClick(cell);
@@ -40,15 +40,11 @@ SolarWordsInfoView.prototype.UpdateKeyClick = function(key) {
 };
 SolarWordsInfoView.prototype.UpdateJourney = function() {  //implementation maybe TEMP (travel distance calculation method could change)
 
-	if (this.JourneySegment==8)
+	if (Journey.Segment==8)
 		return;
 
 	this.GraphicsTool.SetContext(this.Context);
-	if (Journey.GetDistanceTravelled()<187)		//TODO: with journey complete, this method should not be called
-		this.GraphicsTool.DrawRectangle(217, 219, 11, -186*Journey.GetDistanceTravelled(), this.JourneyColours[this.JourneySegment], 0);
-	else {
-		Journey.Travelled = 0;
-		++this.JourneySegment;
-	}
+	this.GraphicsTool.DrawRectangle(217, 219, 11, -187, "black", 0);
+	this.GraphicsTool.DrawRectangle(217, 219, 11, -Journey.Travelled, this.JourneyColours[Journey.Segment], 0);
 	this.GraphicsTool.ResetContext();
 };

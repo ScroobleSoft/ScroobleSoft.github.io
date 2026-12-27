@@ -10,11 +10,9 @@ SolarWordsInfoView.prototype.SetImages = function() {
 	this.SolaronsImage = this.SetImage(ImageManager.Pics[IMAGeINDEX.IMAGES], this.Specs.IMAGE.SOLARONS);
 	this.DigitsImage = this.SetImage(ImageManager.Pics[IMAGeINDEX.IMAGES], this.Specs.IMAGE.DIGITS);
 
-	//Diamonds
-	this.DiamondFrameImage = this.SetImage(ImageManager.Pics[IMAGeINDEX.IMAGES], this.Specs.IMAGE.DIAMONdFRAME);
-	this.DiamondImage = this.SetImage(ImageManager.Pics[IMAGeINDEX.IMAGES], this.Specs.IMAGE.DIAMOND);
-	this.SmallDiamondFrameImage = this.SetImage(ImageManager.Pics[IMAGeINDEX.IMAGES], this.Specs.IMAGE.SMALlDIAMONdFRAME);
-	this.SmallDiamondImage = this.SetImage(ImageManager.Pics[IMAGeINDEX.IMAGES], this.Specs.IMAGE.SMALlDIAMOND);
+	//Circles
+	this.YellowCircleImage = this.SetImage(ImageManager.Pics[IMAGeINDEX.IMAGES], this.Specs.IMAGE.YELLOwCIRCLE);
+	this.RedCircleImage = this.SetImage(ImageManager.Pics[IMAGeINDEX.IMAGES], this.Specs.IMAGE.REdCIRCLE);
 };
 SolarWordsInfoView.prototype.SetControls = function() {
 

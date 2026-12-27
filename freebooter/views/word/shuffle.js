@@ -61,7 +61,7 @@ SolarWordsInfoView.prototype.DisplayShuffleDiamonds = function() {  //UNLOGGED s
 	var i;
 
 	for (i=0;i<5;++i)
-		this.SmallDiamondFrameImage.Draw(20+(39*i), 2);
+		this.YellowCircleImage.Draw(22+(39*i), 4);
 };
 SolarWordsInfoView.prototype.CheckInColAndRow = function(lttr, col, row) {
 	var i;
@@ -136,7 +136,7 @@ SolarWordsInfoView.prototype.UpdateShuffleClick = function(cell) {
 SolarWordsInfoView.prototype.UpdateShuffleErrors = function() {  //UNLOGGED since currently identical to ::UpdateVowelErrors
 
 	if (this.Errors<5)
-		this.SmallDiamondImage.Draw(20+(39*this.Errors), 2);
+		this.RedCircleImage.Draw(22+(39*this.Errors), 4);
 
 	if (this.Errors<15)
 		++this.Errors;

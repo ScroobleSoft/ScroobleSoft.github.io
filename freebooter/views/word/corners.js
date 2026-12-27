@@ -13,12 +13,12 @@ SolarWordsInfoView.prototype.DisplayCornerDiamonds = function() {
 	var i;
 
 	for (i=0;i<10;++i)
-		this.SmallDiamondFrameImage.Draw(9+(20*i), 2);
+		this.YellowCircleImage.Draw(11+(20*i), 4);
 };
 SolarWordsInfoView.prototype.UpdateCornerErrors = function() {
 
 	if (this.Errors<10)
-		this.SmallDiamondImage.Draw(9+(20*this.Errors), 2);
+		this.RedCircleImage.Draw(11+(20*this.Errors), 4);
 
 	if (this.Errors<20)
 		++this.Errors;

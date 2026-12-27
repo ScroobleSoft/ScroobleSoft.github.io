@@ -5,13 +5,13 @@ var SolarWordsInfoView = function() {
 	var LetterImages, CellImage, SubCellImage, SelectionImage;
 	var LedgerButton, VowelsButton, CornersButton, ShuffleButton, RakeButton;
 	var SolutionImage, SolaronsImage, DigitsImage;
-	var DiamondFrameImage, DiamondImage, SmallDiamondFrameImage, SmallDiamondImage;			//NOTE: larger Diamond images currently REDUNDANT
+	var YellowCircleImage, RedCircleImage;
 	var GameType, Format;
 	var Cells, SelectedCell, SwitchingCell;  //TODO: top-left, to start with
 	var FiveLetterWords, FiveDistribution, WordList;
 	var Solution, Grid;
 	var ShuffleJunctions, RowCells, ColCells;			//for SHUFFLE
-	var JourneyColours, JourneySegment;
+	var JourneyColours;
 	var State;
 	var Errors;
 
@@ -48,23 +48,28 @@ SolarWordsInfoView.prototype.Update = function() {
 	if (this.State==VIEW.WORDS.STATE.INTRO) {
 
 		if (this.LedgerButton.CheckClicked()) {
+			ButtonSound.Play();
 			this.GameType = this.Specs.TYPE.LEDGER;
 			setTimeout(this.StartNewGame.bind(this), 60);
 		}
 		if (this.VowelsButton.CheckClicked()) {
+			ButtonSound.Play();
 			this.GameType = this.Specs.TYPE.VOWELS;
 			setTimeout(this.StartNewGame.bind(this), 60);
 		}
 		if (this.CornersButton.CheckClicked()) {
+			ButtonSound.Play();
 			this.GameType = this.Specs.TYPE.CORNERS;
 			setTimeout(this.StartNewGame.bind(this), 60);
 		}
 		if (this.ShuffleButton.CheckClicked()) {
+			ButtonSound.Play();
 			this.GameType = this.Specs.TYPE.SHUFFLE;
 			setTimeout(this.StartNewGame.bind(this), 60);
 		}
 
 		if (this.RakeButton.CheckClicked()) {
+			ButtonSound.Play();
 			this.GameType = this.Specs.TYPE.RAKE;
 			setTimeout(this.StartNewGame.bind(this), 60);
 		}
@@ -98,7 +103,7 @@ SolarWordsInfoView.prototype.SelectSolution = function() {
 
 	switch (this.Format) {
 		case this.Specs.FORMAT.DAILY:
-			ScheduleUtils.SetDaily();
+			this.SetDaily();
 			break;
 		case this.Specs.FORMAT.PAST:
 			ScheduleUtils.SetDay(FREEBOOTER.DATE);
@@ -130,6 +135,27 @@ SolarWordsInfoView.prototype.SelectSolution = function() {
 
 	if (this.Format!=this.Specs.FORMAT.RANDOM)
 		ScheduleUtils.Reset();
+};
+SolarWordsInfoView.prototype.SetDaily = function() {
+	var seed;
+
+	switch (this.GameType) {
+		case this.Specs.TYPE.LEDGER:
+			ScheduleUtils.SetDaily();
+			break;
+		case this.Specs.TYPE.VOWELS:
+			seed = ScheduleUtils.GetSectionSeed(2);
+			Random.SetSeed(seed);
+			break;
+		case this.Specs.TYPE.CORNERS:
+			seed = ScheduleUtils.GetSectionSeed(3);
+			Random.SetSeed(seed);
+			break;
+		case this.Specs.TYPE.SHUFFLE:
+			seed = ScheduleUtils.GetSectionSeed(4);
+			Random.SetSeed(seed);
+			break;
+	}
 };
 SolarWordsInfoView.prototype.ShowCluesAndDiamonds = function() {
 
