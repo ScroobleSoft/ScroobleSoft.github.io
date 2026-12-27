@@ -21,7 +21,7 @@ RogueTrader.prototype.Set = function(intrfc, gTool, cPad, tWriter, rGenerator) {
 };
 RogueTrader.prototype.SetComponents = function() {
 
-	this.Components.Set(this.Interface, this.GraphicsTool, this.CalcPad, this.TextWriter, this.Randomizer);
+	this.Components.Set(this.Interface, this.GraphicsTool, this.CalcPad, this.TextWriter, Random);
 };
 RogueTrader.prototype.Start = function() {
 /*

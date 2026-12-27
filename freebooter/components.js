@@ -61,7 +61,7 @@ var SmugglerSprite, FerrySprite, AnarchidSprite, FreighterSprite;
 //-------------------------------------
 //---------- SOUNDS -------------------
 
-var SnapSound, EngineSound, LaserSound, ExplosionSound, ChachingSound, ClickSound;
+var SnapSound, EngineSound, LaserSound, ExplosionSound, ChachingSound, BeepSound, ButtonSound;
 
 //---------------------------------
 //---------- FX -------------------
@@ -402,23 +402,25 @@ SolarComponents.prototype = {
 		AnarchidSprite.Set(this.Screen, ImageManager.Pics[IMAGeINDEX.SPRITES], ANARCHIdSPRITE);
 		FreighterSprite.Set(this.Screen, ImageManager.Pics[IMAGeINDEX.SPRITES], FREIGHTErSPRITE);
 	},
-	CreateSounds() {  //UNLOGGED
+	CreateSounds() {
 
 		SnapSound = new GenieSound();
-		ClickSound = new GenieSound();
+		BeepSound = new GenieSound();
 		EngineSound = new GenieSound();
 		LaserSound = new GenieSound();
 		ExplosionSound = new GenieSound();
 		ChachingSound = new GenieSound();
+		ButtonSound = new GenieSound();
 	},
-	SetSounds() {  //UNLOGGED
+	SetSounds() {
 
 		SnapSound.Set(SolarSounds[SOUNdINDEX.SNAP]);
-		ClickSound.Set(SolarSounds[SOUNdINDEX.CLICK]);
+		BeepSound.Set(SolarSounds[SOUNdINDEX.BEEP]);
 		EngineSound.Set(SolarSounds[SOUNdINDEX.ENGINE]);
 		LaserSound.Set(SolarSounds[SOUNdINDEX.LASER]);
 		ExplosionSound.Set(SolarSounds[SOUNdINDEX.EXPLOSION]);
 		ChachingSound.Set(SolarSounds[SOUNdINDEX.CHACHING]);
+		ButtonSound.Set(SolarSounds[SOUNdINDEX.BUTTON]);
 	},
 	CreateFXLists() {
 

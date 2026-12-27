@@ -116,19 +116,21 @@ var ELITeFXlISTs = { LASERS: 0, MISSILES: 1, EXPLOSIONS: 2 };
 
 var SolarSounds = [
 	"sounds/snap.mp3",
-	"sounds/click.mp3",
+	"sounds/beep.mp3",
 	"sounds/laser.mp3",
 	"sounds/explosion.wav",
 	"sounds/engine.mp3",
-	"sounds/chaching.mp3"
+	"sounds/chaching.mp3",
+	"sounds/button.mp3"
 ];
 var SOUNdINDEX = {
 	SNAP:		  0,
-	CLICK:	  1,
+	BEEP:		  1,
 	LASER:	  2,
 	EXPLOSION: 3,
 	ENGINE:	  4,
-	CHACHING:  5
+	CHACHING:  5,
+	BUTTON:	  6
 };
 
 //--------------------------------------
