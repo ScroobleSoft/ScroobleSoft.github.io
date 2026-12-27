@@ -9,21 +9,33 @@ ScheduleUtilities.prototype = {
 	SetDaily() {
 		var ms;
 
-		ms = Date.now();
+		ms = this.GetDaysSeed();
 		Random.SetSeed(ms);
 	},
-	SetDaysSeed(nDay, bDate) {
+	SetDaysSeed(nDay, bDate) {  //probably REDUNDANT
 		var ms;
 
 		ms = Date.now();
 		Random.SetSeed(ms);
 	},
-	SetDay(bDate) {  //NOTE: 'Day' will often refer to game number
+	SetDay(nDay, bDate) {  //NOTE: nDay will often refer to game number, starting from 0
 		var day, ms;
 
 		day = this.GetCurrentDay(bDate);
-		ms = MILLISECONDS * day;
+		ms = day + nDay;
+		ms += 100000 * ms;
 		Random.SetSeed(ms);
+	},
+	GetSectionSeed(nSection) {
+		var ms, dt;
+
+		ms = this.GetDaysSeed();
+		dt = new Date();
+		ms += dt.getDate() * nSection;										//day of month
+		ms += 100 * dt.getDay() * nSection;									//weekday (0-6)
+		ms += 1000 * dt.getMonth() * nSection;
+
+		return (ms);
 	},
 	GetCurrentDay(bDate) {  //b- base
 		var bMs, ms;
@@ -40,6 +52,15 @@ ScheduleUtilities.prototype = {
 
 		dt = new Date(bDate);
 		ms = Date.parse(dt);
+
+		return (ms);
+	},
+	GetDaysSeed() {
+		var ms;
+
+		ms = Date.now();
+		ms = Math.floor(ms/MILLISECONDS);
+		ms += 100000 * ms;
 
 		return (ms);
 	},
