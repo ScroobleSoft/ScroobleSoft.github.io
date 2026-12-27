@@ -28,7 +28,8 @@ SolarVoyageView.prototype.Open = function() {
 	if (Game.Version==FREEBOOTER.VERSION.ORIGINAL) {
 		EngineSound.SetVolume(0.05);
 		EngineSound.PlayOnRepeat(30);
-	}
+	} else
+		Journey.Distance = 1.0;
 };
 SolarVoyageView.prototype.Update = function() {  //UNLOGGED
 

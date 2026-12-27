@@ -49,15 +49,18 @@ SolarIntroView.prototype.UpdateButtons = function() {  //UNLOGGED - may only be 
 
 	if (this.DailyButton.CheckClicked()) {
 		WordsInfoView.Format = VIEW.WORDS.INFO.FORMAT.DAILY;
+		ButtonSound.Play();
 		this.Close(this.OpenWordsView.bind(this), 100);
 	}
 
 	if (this.RandomButton.CheckClicked()) {
+		ButtonSound.Play();
 		WordsInfoView.Format = VIEW.WORDS.INFO.FORMAT.RANDOM;
 		this.Close(this.OpenWordsView.bind(this), 100);
 	}
 
 	if (this.PastButton.CheckClicked()) {
+		ButtonSound.Play();
 		alert("Not yet implemented.");
 		return;
 		WordsInfoView.Format = VIEW.WORDS.INFO.FORMAT.PAST;
@@ -65,6 +68,7 @@ SolarIntroView.prototype.UpdateButtons = function() {  //UNLOGGED - may only be 
 	} 
 
 	if (this.SerialButton.CheckClicked()) {
+		ButtonSound.Play();
 		alert("Not yet implemented.");
 		return;
 		WordsInfoView.Format = VIEW.WORDS.INFO.FORMAT.SERIAL;
@@ -72,6 +76,7 @@ SolarIntroView.prototype.UpdateButtons = function() {  //UNLOGGED - may only be 
 	}
 
 	if (this.FreebooterButton.CheckClicked()) {
+		ButtonSound.Play();
 		this.ConsoleView.SetGame();
 		this.Close(this.OpenDockedView.bind(this), 100);
 	}
