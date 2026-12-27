@@ -22,13 +22,13 @@ SolarJourney.prototype = {
 	},
 	Update() {
 
-		this.Travelled += 0.5 * (Starfield.Speed/2.0);
-		if (this.Travelled>100) {
+		this.Travelled += (1.0/60) * (Starfield.Speed/2.0);		//NOTE: 3 minutes per segment at normal speed (180 frames)
+		if (this.Travelled>186) {
 			++this.Segment;
 			this.Travelled = 0;
 		}
 	},
-	GetDistanceTravelled() {  //NOTE: returns percentage (as decimal)
+	GetDistanceTravelled() {  //NOTE: returns percentage (as decimal) . . . currently REDUNDANT
 
 		return (this.Travelled/this.Distance);
 	},
