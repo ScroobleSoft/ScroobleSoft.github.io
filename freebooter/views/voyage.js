@@ -50,8 +50,11 @@ SolarVoyageView.prototype.Update = function() {  //UNLOGGED
 	}
 	if (Journey.CheckOver()) {
 		//TODO: switch to docking sequence after informing player that have reached destination
-	} else
+	} else {
 		Journey.Update();
+		if (Journey.CheckSegmentCompleted())  //TODO: this only apply to Words Info View, so have to check if it is active
+			this.InfoView.DrawSegment(Journey.Segment-1);
+	}
 	Starfield.Draw();
 	Cockpit.Draw();
 	Starfield.Update();
