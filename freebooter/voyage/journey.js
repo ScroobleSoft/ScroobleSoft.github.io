@@ -4,6 +4,7 @@
 var SolarJourney = function() {
 	var Departure, Destination;
 	var Distance, Travelled, Segment;
+	var SegmentCompletedFlag;
 };
 SolarJourney.prototype = {
 	Set() {
@@ -26,11 +27,19 @@ SolarJourney.prototype = {
 		if (this.Travelled>186) {
 			++this.Segment;
 			this.Travelled = 0;
+			this.SegmentCompletedFlag = true;
 		}
 	},
 	GetDistanceTravelled() {  //NOTE: returns percentage (as decimal) . . . currently REDUNDANT
 
 		return (this.Travelled/this.Distance);
+	},
+	CheckSegmentCompleted() {
+
+		if (this.SegmentCompletedFlag) {
+			this.SegmentCompletedFlag = false;
+			return (true);
+		}
 	},
 	CheckOver() {  //UNLOGGED
 
