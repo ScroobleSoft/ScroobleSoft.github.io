@@ -61,4 +61,32 @@ SolarWordsInfoView.prototype.DisplayJourney = function() {
 	this.GraphicsTool.DrawRectangle(216, 32, 13, 188, "black", 0);
 	this.GraphicsTool.DrawRectangle(216, 32, 13, 188, "white", 1);
 	this.GraphicsTool.ResetContext();
+
+	this.DrawSegmentOutlines();
+};
+SolarWordsInfoView.prototype.DrawSegmentOutlines = function() {
+	var i;
+	var x, y;
+
+	//Draw frames
+	this.GraphicsTool.SetContext(this.Context);
+	for (i=0;i<8;++i) {
+		x = 14 +  (48*(i % 4));
+		y = 220 + (10*Math.floor(i/4));
+		this.GraphicsTool.DrawRectangle(x, y, 40, 8, "white", 0);
+	}
+	this.GraphicsTool.ResetContext();
+
+	//Fill-in a few
+	for (i=0;i<Journey.Segment;++i)
+		this.DrawSegment(i);
+};
+SolarWordsInfoView.prototype.DrawSegment = function(sgmnt) {
+	var x, y;
+
+	this.GraphicsTool.SetContext(this.Context);
+	x = 14 +  (48*(sgmnt % 4));
+	y = 220 + (10*Math.floor(sgmnt/4));
+	this.GraphicsTool.DrawRectangle(x, y, 40, 8, this.JourneyColours[sgmnt], 0);
+	this.GraphicsTool.ResetContext();
 };
